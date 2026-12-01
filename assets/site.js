@@ -30,10 +30,12 @@
   const pointers = new Map();
   const normalize = value => value.replace(/\s+/g, '').toLocaleLowerCase('zh-CN');
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const productNumber = item => `${String(item.number).padStart(2, '0')}号`;
 
   function filter() {
     const query = normalize(search.value);
-    visibleItems = items.filter(item => (category === '全部' || item.category === category) && normalize(item.title).includes(query));
+    const numberQuery = query.match(/^(?:#|p|编号)?0*(\d{1,2})(?:号)?$/);
+    visibleItems = items.filter(item => (category === '全部' || item.category === category) && (numberQuery ? item.number === Number(numberQuery[1]) : normalize(item.title).includes(query)));
     const ids = new Set(visibleItems.map(item => item.id));
     cards.forEach(card => { card.hidden = !ids.has(card.dataset.id); });
     document.querySelector('#result-count').textContent = query ? `找到 ${visibleItems.length} 张商品图` : `共 ${visibleItems.length} 张商品图`;
@@ -91,9 +93,9 @@
     error.hidden = true;
     image.style.visibility = 'hidden';
     image.src = item.image;
-    image.alt = `伴冬电竞 ${item.title} 价格与玩法须知`;
-    document.querySelector('#viewer-title').textContent = item.title;
-    document.querySelector('#viewer-position').textContent = `${activeIndex + 1} / ${visibleItems.length} · ${item.category}`;
+    image.alt = `伴冬电竞 ${productNumber(item)} ${item.title} 价格与玩法须知`;
+    document.querySelector('#viewer-title').textContent = `${productNumber(item)} · ${item.title}`;
+    document.querySelector('#viewer-position').textContent = `${item.category} · 第 ${activeIndex + 1} / ${visibleItems.length} 张`;
     openOriginal.href = item.image;
     saveImage.href = item.image;
     saveImage.download = `bandong-${item.id}.webp`;
