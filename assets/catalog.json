@@ -1,0 +1,222 @@
+[
+  {
+    "id": "p01",
+    "number": 1,
+    "title": "新客保底体验",
+    "category": "基础服务与体验",
+    "image": "assets/images/p01.webp",
+    "thumbnail": "assets/images/p01-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p02",
+    "number": 2,
+    "title": "陪玩与包天",
+    "category": "基础服务与体验",
+    "image": "assets/images/p02.webp",
+    "thumbnail": "assets/images/p02-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p03",
+    "number": 3,
+    "title": "小时护航",
+    "category": "基础服务与体验",
+    "image": "assets/images/p03.webp",
+    "thumbnail": "assets/images/p03-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p04",
+    "number": 4,
+    "title": "大红目标单",
+    "category": "基础服务与体验",
+    "image": "assets/images/p04.webp",
+    "thumbnail": "assets/images/p04-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p05",
+    "number": 5,
+    "title": "基础保底单",
+    "category": "基础服务与体验",
+    "image": "assets/images/p05.webp",
+    "thumbnail": "assets/images/p05-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p06",
+    "number": 6,
+    "title": "连续撤离挑战",
+    "category": "基础服务与体验",
+    "image": "assets/images/p06.webp",
+    "thumbnail": "assets/images/p06-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p07",
+    "number": 7,
+    "title": "专项任务服务",
+    "category": "基础服务与体验",
+    "image": "assets/images/p07.webp",
+    "thumbnail": "assets/images/p07-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p08",
+    "number": 8,
+    "title": "小巨人挑战",
+    "category": "基础服务与体验",
+    "image": "assets/images/p08.webp",
+    "thumbnail": "assets/images/p08-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p09",
+    "number": 9,
+    "title": "收益目标挑战",
+    "category": "基础服务与体验",
+    "image": "assets/images/p09.webp",
+    "thumbnail": "assets/images/p09-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p10",
+    "number": 10,
+    "title": "击杀目标挑战",
+    "category": "基础服务与体验",
+    "image": "assets/images/p10.webp",
+    "thumbnail": "assets/images/p10-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p11",
+    "number": 11,
+    "title": "伴冬任务计划",
+    "category": "特色玩法",
+    "image": "assets/images/p11.webp",
+    "thumbnail": "assets/images/p11-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p12",
+    "number": 12,
+    "title": "暖冬稳航",
+    "category": "特色玩法",
+    "image": "assets/images/p12.webp",
+    "thumbnail": "assets/images/p12-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p13",
+    "number": 13,
+    "title": "雪线归航",
+    "category": "特色玩法",
+    "image": "assets/images/p13.webp",
+    "thumbnail": "assets/images/p13-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p14",
+    "number": 14,
+    "title": "红砖守护",
+    "category": "特色玩法",
+    "image": "assets/images/p14.webp",
+    "thumbnail": "assets/images/p14-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p15",
+    "number": 15,
+    "title": "步步生金",
+    "category": "特色玩法",
+    "image": "assets/images/p15.webp",
+    "thumbnail": "assets/images/p15-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p16",
+    "number": 16,
+    "title": "冬日登塔",
+    "category": "特色玩法",
+    "image": "assets/images/p16.webp",
+    "thumbnail": "assets/images/p16-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p17",
+    "number": 17,
+    "title": "星轨连线",
+    "category": "特色玩法",
+    "image": "assets/images/p17.webp",
+    "thumbnail": "assets/images/p17-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p18",
+    "number": 18,
+    "title": "同点重逢",
+    "category": "特色玩法",
+    "image": "assets/images/p18.webp",
+    "thumbnail": "assets/images/p18-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p19",
+    "number": 19,
+    "title": "开砖对决",
+    "category": "特色玩法",
+    "image": "assets/images/p19.webp",
+    "thumbnail": "assets/images/p19-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p20",
+    "number": 20,
+    "title": "金红变奏",
+    "category": "特色玩法",
+    "image": "assets/images/p20.webp",
+    "thumbnail": "assets/images/p20-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p21",
+    "number": 21,
+    "title": "冬日寻宝",
+    "category": "特色玩法",
+    "image": "assets/images/p21.webp",
+    "thumbnail": "assets/images/p21-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  {
+    "id": "p22",
+    "number": 22,
+    "title": "猎金行动",
+    "category": "特色玩法",
+    "image": "assets/images/p22.webp",
+    "thumbnail": "assets/images/p22-thumb.webp",
+    "width": 1024,
+    "height": 1536
+  }
+]
