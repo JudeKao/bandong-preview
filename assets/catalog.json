@@ -218,5 +218,15 @@
     "thumbnail": "assets/images/p22-thumb.webp?v=rw-c5815146f55e",
     "width": 1024,
     "height": 1536
+  },
+  {
+    "id": "p23",
+    "number": 23,
+    "title": "嘉豪猛攻单",
+    "category": "特色玩法",
+    "image": "assets/images/p23.webp?v=6eae15cf56e8",
+    "thumbnail": "assets/images/p23-thumb.webp?v=f14c88c11926",
+    "width": 1024,
+    "height": 1536
   }
 ]
