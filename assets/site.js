@@ -108,8 +108,8 @@
       if (!wasOpen) viewerPushed = true;
       history[method]({ bandongViewer: viewerPushed }, '', `#${item.id}`);
     }
-    // Warm only the adjacent full-size images; the grid uses small lazy thumbnails.
-    [visibleItems[activeIndex - 1], visibleItems[activeIndex + 1]].filter(Boolean).forEach(adjacent => { const preload = new Image(); preload.src = adjacent.image; });
+    // Keep the first view light on mobile networks. The selected full-size image
+    // loads on demand; the next image will load when the user actually opens it.
   }
   function close(updateHistory = true) {
     if (!dialog.open) return;
