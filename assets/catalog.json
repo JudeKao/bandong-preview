@@ -7,7 +7,8 @@
     "image": "assets/images/p05.webp?v=newcustomer-7697f59d8d2f",
     "thumbnail": "assets/images/p05-thumb.webp?v=newcustomer-1adc7bbee273",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p05-preview.webp?v=fast-669892a86a74"
   },
   {
     "id": "p24",
@@ -18,7 +19,8 @@
     "thumbnail": "assets/images/p24-thumb.webp?v=custom-ccae2865c340",
     "width": 1024,
     "height": 1536,
-    "description": "666R/双陪3小时/保底3000W · 1288R/双陪6小时/保底6000W。提前达到保底仍服务满所选时长；时长结束未达保底继续服务直至达成；所选服务时长与对应基础保底均完成后结单。"
+    "description": "666R/双陪3小时/保底3000W · 1288R/双陪6小时/保底6000W。提前达到保底仍服务满所选时长；时长结束未达保底继续服务直至达成；所选服务时长与对应基础保底均完成后结单。",
+    "preview": "assets/images/p24-preview.webp?v=fast-97678fe7265a"
   },
   {
     "id": "p02",
@@ -28,7 +30,8 @@
     "image": "assets/images/p02.webp?v=rw-e01cee9b6d67",
     "thumbnail": "assets/images/p02-thumb.webp?v=perf-a4de785cbb0d",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p02-preview.webp?v=fast-5f911498abd8"
   },
   {
     "id": "p03",
@@ -38,7 +41,8 @@
     "image": "assets/images/p03.webp?v=rw-62db83b7fcbb",
     "thumbnail": "assets/images/p03-thumb.webp?v=perf-108180d700c4",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p03-preview.webp?v=fast-79c857dfc2fb"
   },
   {
     "id": "p23",
@@ -48,7 +52,8 @@
     "image": "assets/images/p23.webp?v=6eae15cf56e8",
     "thumbnail": "assets/images/p23-thumb.webp?v=perf-9257d27f6091",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p23-preview.webp?v=fast-1d5d700b354b"
   },
   {
     "id": "p06",
@@ -58,7 +63,8 @@
     "image": "assets/images/p06.webp?v=comments-734dbb9bf263",
     "thumbnail": "assets/images/p06-thumb.webp?v=perf-e68f797a4541",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p06-preview.webp?v=fast-c8bea98d255e"
   },
   {
     "id": "p07",
@@ -68,7 +74,8 @@
     "image": "assets/images/p07.webp?v=comments-8e94bbc08a15",
     "thumbnail": "assets/images/p07-thumb.webp?v=perf-f8d6bf13b134",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p07-preview.webp?v=fast-1d1aefd798e1"
   },
   {
     "id": "p08",
@@ -78,7 +85,8 @@
     "image": "assets/images/p08.webp?v=comments-68ab80a897ac",
     "thumbnail": "assets/images/p08-thumb.webp?v=perf-5d46b0e82f78",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p08-preview.webp?v=fast-27a5af6867da"
   },
   {
     "id": "p10",
@@ -88,7 +96,8 @@
     "image": "assets/images/p10.webp?v=comments-f01b8d857f4b",
     "thumbnail": "assets/images/p10-thumb.webp?v=perf-8061343b8b6b",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p10-preview.webp?v=fast-a5b3d0587f5e"
   },
   {
     "id": "p13",
@@ -98,7 +107,8 @@
     "image": "assets/images/p13.webp?v=comments-de8787f4f275",
     "thumbnail": "assets/images/p13-thumb.webp?v=perf-c89f531c3834",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p13-preview.webp?v=fast-f067daa135d2"
   },
   {
     "id": "p15",
@@ -108,7 +118,8 @@
     "image": "assets/images/p15.webp?v=comments-f091788c9594",
     "thumbnail": "assets/images/p15-thumb.webp?v=perf-19202f0ec5aa",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p15-preview.webp?v=fast-34cc4ff018d5"
   },
   {
     "id": "p16",
@@ -118,7 +129,8 @@
     "image": "assets/images/p16.webp?v=comments-87fd74dd4bcf",
     "thumbnail": "assets/images/p16-thumb.webp?v=perf-60b06b08d7d2",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p16-preview.webp?v=fast-62e89a6bcb8f"
   },
   {
     "id": "p18",
@@ -128,7 +140,8 @@
     "image": "assets/images/p18.webp?v=rw-92f984e7feab",
     "thumbnail": "assets/images/p18-thumb.webp?v=perf-2a0c6a0f0e37",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p18-preview.webp?v=fast-c55c343f4b32"
   },
   {
     "id": "p19",
@@ -138,7 +151,8 @@
     "image": "assets/images/p19.webp?v=rw-5ba44e3602ef",
     "thumbnail": "assets/images/p19-thumb.webp?v=perf-a9c5b1c071ed",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p19-preview.webp?v=fast-6a44062b44d3"
   },
   {
     "id": "p21",
@@ -148,7 +162,8 @@
     "image": "assets/images/p21.webp?v=rw-cffef95aee38",
     "thumbnail": "assets/images/p21-thumb.webp?v=perf-1ec2756a0ff9",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p21-preview.webp?v=fast-c01a0c635a52"
   },
   {
     "id": "p22",
@@ -158,7 +173,8 @@
     "image": "assets/images/p22.webp?v=rw-81d2d88ccbb7",
     "thumbnail": "assets/images/p22-thumb.webp?v=perf-5eab38d5ccce",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p22-preview.webp?v=fast-b67f46ad2991"
   },
   {
     "id": "p04",
@@ -168,6 +184,7 @@
     "image": "assets/images/p04.webp?v=comments-403c871c15b9",
     "thumbnail": "assets/images/p04-thumb.webp?v=perf-188955e433b5",
     "width": 1024,
-    "height": 1536
+    "height": 1536,
+    "preview": "assets/images/p04-preview.webp?v=fast-398ad358655f"
   }
 ]

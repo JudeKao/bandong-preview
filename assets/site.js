@@ -8,6 +8,7 @@
   const dialog = document.querySelector('#image-viewer');
   const stage = document.querySelector('#viewer-stage');
   const plane = document.querySelector('#image-plane');
+  const placeholder = document.querySelector('#viewer-placeholder');
   const image = document.querySelector('#viewer-image');
   const loading = document.querySelector('#image-loading');
   const error = document.querySelector('#image-error');
@@ -27,6 +28,9 @@
   let scale = 1, translateX = 0, translateY = 0, fitWidth = 0, fitHeight = 0;
   let startX = 0, startY = 0, baseX = 0, baseY = 0, baseScale = 1, pinchDistance = 0;
   let hadPinch = false;
+  let viewGeneration = 0, displayedQuality = 0;
+  let originalRequested = false, originalFailed = false;
+  const imageRequests = new Set();
   const pointers = new Map();
   const normalize = value => value.replace(/\s+/g, '').toLocaleLowerCase('zh-CN');
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -63,6 +67,46 @@
     zoomReset.textContent = scale === 1 ? '适合屏幕' : `${Math.round(scale * 100)}%`;
     zoomIn.disabled = scale >= 4;
     zoomOut.disabled = scale <= 1;
+    if (dialog.open && scale > 1) loadOriginal();
+  }
+  function cancelImageRequests() {
+    imageRequests.forEach(request => {
+      request.onload = request.onerror = null;
+      request.src = '';
+    });
+    imageRequests.clear();
+  }
+  function requestImage(item, url, quality, generation) {
+    const request = new Image();
+    const isCurrent = () => generation === viewGeneration && dialog.open && visibleItems[activeIndex]?.id === item.id;
+    imageRequests.add(request);
+    request.decoding = 'async';
+    request.onload = () => {
+      imageRequests.delete(request);
+      if (!isCurrent() || quality < displayedQuality) return;
+      displayedQuality = quality;
+      image.src = url;
+      image.style.visibility = 'visible';
+      loading.hidden = true;
+      if (quality === 2) originalFailed = false;
+      error.hidden = !originalFailed;
+      fit();
+    };
+    request.onerror = () => {
+      imageRequests.delete(request);
+      if (!isCurrent() || quality < displayedQuality) return;
+      if (quality === 2) originalFailed = true;
+      loading.hidden = true;
+      error.hidden = false;
+    };
+    request.src = url;
+  }
+  function loadOriginal() {
+    const item = visibleItems[activeIndex];
+    if (!item || originalRequested || !dialog.open) return;
+    originalRequested = true;
+    if (!item.preview || item.preview === item.image) return;
+    requestImage(item, item.image, 2, viewGeneration);
   }
   function fit() {
     if (!dialog.open) return;
@@ -82,6 +126,11 @@
     if (!visibleItems.length) return;
     activeIndex = clamp(index, 0, visibleItems.length - 1);
     const item = visibleItems[activeIndex];
+    const generation = ++viewGeneration;
+    cancelImageRequests();
+    displayedQuality = 0;
+    originalRequested = false;
+    originalFailed = false;
     const wasOpen = dialog.open;
     if (!wasOpen) {
       focusBeforeOpen = document.activeElement;
@@ -92,7 +141,14 @@
     loading.hidden = false;
     error.hidden = true;
     image.style.visibility = 'hidden';
-    image.src = item.image;
+    image.removeAttribute('src');
+    placeholder.style.visibility = 'hidden';
+    placeholder.removeAttribute('src');
+    placeholder.onload = () => {
+      if (generation === viewGeneration && dialog.open && visibleItems[activeIndex]?.id === item.id) placeholder.style.visibility = 'visible';
+    };
+    placeholder.src = item.thumbnail;
+    if (placeholder.complete && placeholder.naturalWidth) placeholder.style.visibility = 'visible';
     image.alt = `伴冬电竞 ${productNumber(item)} ${item.title} 价格与玩法须知`;
     document.querySelector('#viewer-title').textContent = `${productNumber(item)} · ${item.title}`;
     document.querySelector('#viewer-position').textContent = `${item.category} · 第 ${activeIndex + 1} / ${visibleItems.length} 张`;
@@ -103,16 +159,18 @@
     next.disabled = activeIndex === visibleItems.length - 1;
     resetZoom();
     fit();
+    requestImage(item, item.preview || item.image, 1, generation);
     if (updateHistory) {
       const method = wasOpen ? 'replaceState' : 'pushState';
       if (!wasOpen) viewerPushed = true;
       history[method]({ bandongViewer: viewerPushed }, '', `#${item.number}`);
     }
-    // Keep the first view light on mobile networks. The selected full-size image
-    // loads on demand; the next image will load when the user actually opens it.
+    // Load only the selected preview. The original is requested when zooming.
   }
   function close(updateHistory = true) {
     if (!dialog.open) return;
+    ++viewGeneration;
+    cancelImageRequests();
     dialog.close();
     document.documentElement.classList.remove('modal-open');
     pointers.clear();
@@ -144,9 +202,12 @@
   zoomIn.addEventListener('click', () => { scale = Math.min(4, scale + .5); paint(); });
   zoomOut.addEventListener('click', () => { scale = Math.max(1, scale - .5); paint(); });
   zoomReset.addEventListener('click', resetZoom);
-  image.addEventListener('load', () => { loading.hidden = true; image.style.visibility = 'visible'; fit(); });
-  image.addEventListener('error', () => { loading.hidden = true; error.hidden = false; });
-  document.querySelector('#retry-image').addEventListener('click', event => { event.preventDefault(); show(activeIndex, false); });
+  document.querySelector('#retry-image').addEventListener('click', event => {
+    event.preventDefault();
+    error.hidden = true;
+    if (scale > 1) { originalFailed = false; originalRequested = false; loadOriginal(); }
+    else show(activeIndex, false);
+  });
   document.addEventListener('keydown', event => {
     if (!dialog.open) return;
     if (event.key === 'ArrowLeft') { event.preventDefault(); if (activeIndex > 0) show(activeIndex - 1); }
