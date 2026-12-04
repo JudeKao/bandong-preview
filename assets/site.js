@@ -30,11 +30,11 @@
   const pointers = new Map();
   const normalize = value => value.replace(/\s+/g, '').toLocaleLowerCase('zh-CN');
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-  const productNumber = item => `${String(item.number).padStart(2, '0')}号`;
+  const productNumber = item => `${item.number}号`;
 
   function filter() {
     const query = normalize(search.value);
-    const numberQuery = query.match(/^(?:#|p|编号)?0*(\d{1,2})(?:号)?$/);
+    const numberQuery = query.match(/^(?:#|编号)?([1-9]\d{2})(?:号)?$/);
     visibleItems = items.filter(item => (category === '全部' || item.category === category) && (numberQuery ? item.number === Number(numberQuery[1]) : normalize(item.title).includes(query)));
     const ids = new Set(visibleItems.map(item => item.id));
     cards.forEach(card => { card.hidden = !ids.has(card.dataset.id); });
@@ -98,7 +98,7 @@
     document.querySelector('#viewer-position').textContent = `${item.category} · 第 ${activeIndex + 1} / ${visibleItems.length} 张`;
     openOriginal.href = item.image;
     saveImage.href = item.image;
-    saveImage.download = `bandong-${item.id}.webp`;
+    saveImage.download = `bandong-${item.number}.webp`;
     previous.disabled = activeIndex === 0;
     next.disabled = activeIndex === visibleItems.length - 1;
     resetZoom();
@@ -106,7 +106,7 @@
     if (updateHistory) {
       const method = wasOpen ? 'replaceState' : 'pushState';
       if (!wasOpen) viewerPushed = true;
-      history[method]({ bandongViewer: viewerPushed }, '', `#${item.id}`);
+      history[method]({ bandongViewer: viewerPushed }, '', `#${item.number}`);
     }
     // Keep the first view light on mobile networks. The selected full-size image
     // loads on demand; the next image will load when the user actually opens it.
@@ -118,15 +118,15 @@
     pointers.clear();
     if (focusBeforeOpen?.isConnected) focusBeforeOpen.focus({ preventScroll: true });
     if (updateHistory && viewerPushed) { viewerPushed = false; history.back(); }
-    else if (updateHistory && /^#p\d{2}$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    else if (updateHistory && /^#(?:\d{3}|p\d{2})$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   }
   function syncHash() {
     const id = location.hash.slice(1);
-    const item = items.find(item => item.id === id);
+    const item = items.find(item => String(item.number) === id || item.id === id);
     if (item) {
       viewerPushed = Boolean(history.state?.bandongViewer);
-      if (!visibleItems.some(candidate => candidate.id === id)) { category = '全部'; search.value = ''; filter(); }
-      show(visibleItems.findIndex(candidate => candidate.id === id), false);
+      if (!visibleItems.some(candidate => candidate.id === item.id)) { category = '全部'; search.value = ''; filter(); }
+      show(visibleItems.findIndex(candidate => candidate.id === item.id), false);
     } else close(false);
   }
   document.addEventListener('click', event => {
