@@ -1,15 +1,5 @@
 [
   {
-    "id": "p01",
-    "number": 1,
-    "title": "新客保底体验",
-    "category": "基础服务与体验",
-    "image": "assets/images/p01.webp?v=rw-fea8d748f915",
-    "thumbnail": "assets/images/p01-thumb.webp?v=perf-d1faa1ba6cf6",
-    "width": 1024,
-    "height": 1536
-  },
-  {
     "id": "p02",
     "number": 2,
     "title": "陪玩与包天",
@@ -42,10 +32,10 @@
   {
     "id": "p05",
     "number": 5,
-    "title": "基础保底单",
+    "title": "新客体验单",
     "category": "基础服务与体验",
-    "image": "assets/images/p05.webp?v=comments-0963cbea5711",
-    "thumbnail": "assets/images/p05-thumb.webp?v=perf-bab509f96c93",
+    "image": "assets/images/p05.webp?v=newcustomer-7697f59d8d2f",
+    "thumbnail": "assets/images/p05-thumb.webp?v=newcustomer-1adc7bbee273",
     "width": 1024,
     "height": 1536
   },
